@@ -17,18 +17,28 @@ struct URLView: View {
     
     var body: some View {
         NavigationStack(path: $viewModel.path) {
-            ZStack {
-                LoadifyColors.appBackground
-                    .edgesIgnoringSafeArea(.all)
-                
-                VStack {
-                    headerView
-                    Spacer()
-                    textFieldView
-                        .padding(.horizontal, 16)
-                    Spacer()
+            LoadifyViewport { size, _ in
+                ScrollView {
+                    VStack {
+                        headerView
+                        Spacer(minLength: 12)
+                        textFieldView
+                            .padding(.horizontal, 16)
+                        Spacer(minLength: 12)
+                    }
+                    .padding()
+                    .frame(maxWidth: .infinity, minHeight: size.height)
                 }
-                .padding()
+                .scrollBounceBehavior(.basedOnSize)
+                .scrollDismissesKeyboard(.interactively)
+                .showAlert(item: $viewModel.errorMessage) { errorMessage in
+                    if let title = LoadifyTexts.tryAgain.randomElement() {
+                        AlertUI(title: title, subtitle: errorMessage)
+                    } else {
+                        AlertUI(title: errorMessage)
+                    }
+                }
+                .showLoader(LoadifyTexts.loading, isPresented: $viewModel.showLoader)
             }
             // Navigation
             .navigationBarHidden(true)
@@ -45,14 +55,6 @@ struct URLView: View {
                     await didTapContinue()
                 }
             }
-            // User feedback
-            .showAlert(item: $viewModel.errorMessage, content: { errorMessage -> AlertUI in
-                guard let errorTitle = LoadifyTexts.tryAgain.randomElement() else {
-                    return AlertUI(title: errorMessage)
-                }
-                return AlertUI(title: errorTitle, subtitle: errorMessage)
-            })
-            .showLoader(LoadifyTexts.loading, isPresented: $viewModel.showLoader)
             // Lifecycle & state
             .onAppear {
                 if viewModel.path.isEmpty {
@@ -78,21 +80,25 @@ struct URLView: View {
     private var headerView: some View {
         LoadifyAssets.loadifyIcon
             .frame(maxWidth: 150, maxHeight: 150)
+            .accessibilityHidden(true)
         Text(LoadifyTexts.loadifySubTitle)
             .padding(.vertical, 8)
             .foregroundColor(LoadifyColors.greyText)
             .font(.inter(.regular(size: 14)))
             .multilineTextAlignment(.center)
+            .frame(maxWidth: Loadify.controlMaxWidth)
     }
     
     private var textFieldView: some View {
         VStack(spacing: 12) {
             CustomTextField("Enter the video url", text: $videoURL)
+                .frame(height: Loadify.controlHeight)
             DownloadButton("Convert", isDisabled: isConvertButtonDisabled) {
                 Task {
                     await didTapContinue()
                 }
             }
+            .frame(height: Loadify.controlHeight)
         }
     }
     

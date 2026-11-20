@@ -9,6 +9,8 @@ import SwiftUI
 
 struct CardView: ViewModifier {
     
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+
     private let color: Color
     private let cornerRadius: CGFloat
     
@@ -19,8 +21,8 @@ struct CardView: ViewModifier {
     
     func body(content: Content) -> some View {
         content
-            .frame(maxWidth: Loadify.maxWidth)
-            .if(Device.iPad) {
+            .frame(maxWidth: horizontalSizeClass == .regular ? Loadify.controlMaxWidth : .infinity)
+            .if(horizontalSizeClass == .regular) {
                 $0.frame(maxHeight: 650)
             }
             .background(color)

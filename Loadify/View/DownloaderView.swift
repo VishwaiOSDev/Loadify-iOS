@@ -10,57 +10,42 @@ import LoadifyEngine
 
 struct DownloaderView: View {
     
-    @State private var response: LoadifyResponse
-    @State var viewModel: DownloaderViewModel = DownloaderViewModel()
-    
-    init(response: LoadifyResponse) {
-        self.response = response
-    }
+    let response: LoadifyResponse
+    @State private var viewModel = DownloaderViewModel()
+    private let previewMinHeight: CGFloat = 188
     
     var body: some View {
-        let thumbnailURL = response.video.thumbnail ?? response.video.url
-        
-        return GeometryReader { geometry in
-            ZStack {
-                LoadifyColors.appBackground
-                    .ignoresSafeArea(edges: .all)
-                
+        LoadifyViewport { size, fold in
+            let usesPaneWordmark = fold.leading > 0 || fold.trailing > 0
+            // Leave room for the preview, footer and stack spacing when the window is short.
+            let minimumHeight = previewMinHeight + Loadify.controlHeight + 76
+            let contentHeight = max(size.height, minimumHeight + (usesPaneWordmark ? LoadifyWordmark.height : 0))
+            ScrollView {
                 VStack {
+                    if usesPaneWordmark {
+                        LoadifyWordmark()
+                    }
+
                     Spacer()
-                        .frame(height: geometry.size.height * 0.032)
-                    
+                        .frame(height: size.height * 0.032)
+
                     Spacer()
                     
-                    VStack {
-                        ImageView(
-                            urlString: thumbnailURL,
-                            platformType: response.platform,
-                            fileSize: response.video.size,
-                            shouldGenerateThumbnail: response.video.thumbnail == nil
-                        ) {
-                            thumbnailModifier(image: LoadifyAssets.notFound)
-                        } image: {
-                            thumbnailModifier(image: $0)
-                        } onLoading: {
-                            ZStack {
-                                ProgressView()
-                            }.frame(minHeight: 188)
-                        }
-                    }.padding(.horizontal, 26)
+                    preview
+                        .padding(.horizontal, 26)
                     
                     Spacer()
                     
                     footerView
                         .padding(.horizontal, 26)
                 }
+                .frame(maxWidth: .infinity)
+                .frame(height: contentHeight)
             }
-            .navigationBarTitleDisplayMode(.inline)
-            .navigationBarBackButtonHidden(true)
+            .scrollBounceBehavior(.basedOnSize)
             .toolbar {
-                // TODO: - Disable the button while the video file is downloading.
-                LoadifyNavigationBar(geometry.size.height, isBackButtonDisabled: false)
+                LoadifyNavigationBar(showsWordmark: !usesPaneWordmark)
             }
-            .permissionAlert(isPresented: $viewModel.showSettingsAlert)
             .showAlert(item: $viewModel.downloadError) {
                 AlertUI(
                     title: $0.localizedDescription,
@@ -68,32 +53,53 @@ struct DownloaderView: View {
                 )
             }
         }
+        .navigationBarTitleDisplayMode(.inline)
+        .navigationBarBackButtonHidden(true)
+        .permissionAlert(isPresented: $viewModel.showSettingsAlert)
     }
     
-    private func thumbnailModifier(image: Image) -> some View {
+    private var preview: some View {
+        ImageView(
+            urlString: response.video.thumbnail ?? response.video.url,
+            platformType: response.platform,
+            fileSize: response.video.size,
+            shouldGenerateThumbnail: response.video.thumbnail == nil
+        ) {
+            thumbnail(LoadifyAssets.notFound)
+        } image: {
+            thumbnail($0)
+        } onLoading: {
+            ProgressView()
+                .frame(minHeight: previewMinHeight)
+        }
+    }
+
+    private func thumbnail(_ image: Image) -> some View {
         image
             .resizable()
-            .frame(minHeight: 188)
-            .scaleImageBasedOnDevice()
+            .frame(minHeight: previewMinHeight)
+            .scaledToFit()
             .clipShape(RoundedRectangle(cornerRadius: 10))
-            .clipped()
     }
     
     private var footerView: some View {
         VStack(spacing: 16) {
-            if response.platform != .twitter {
-                downloadButton(for: viewModel.downloadStatus)
-            } else {
-                Button(action: {}) {
-                    HStack(alignment: .center) {
-                        Image(systemName: "hammer")
-                            .font(.system(size: 16))
-                        Text("Twitter work in progress...")
+            Group {
+                if response.platform != .twitter {
+                    downloadButton(for: viewModel.downloadStatus)
+                } else {
+                    Button(action: {}) {
+                        HStack(alignment: .center) {
+                            Image(systemName: "hammer")
+                                .font(.system(size: 16))
+                            Text("Twitter work in progress...")
+                        }
                     }
+                    .buttonStyle(CustomButtonStyle(buttonColor: LoadifyColors.errorRed))
+                    .disabled(true)
                 }
-                .buttonStyle(CustomButtonStyle(buttonColor: LoadifyColors.errorRed))
-                .disabled(true)
             }
+            .frame(height: Loadify.controlHeight)
             
             MadeWithSwiftLabel()
         }

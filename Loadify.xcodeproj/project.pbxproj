@@ -25,7 +25,7 @@
 		884BDAE72AB14AF200A4828B /* InfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 884BDAE42AB14AF200A4828B /* InfoView.swift */; };
 		884BDAEB2AB14B2100A4828B /* CardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 884BDAE92AB14B2100A4828B /* CardView.swift */; };
 		884BDAEC2AB14B2100A4828B /* CustomButtonStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 884BDAEA2AB14B2100A4828B /* CustomButtonStyle.swift */; };
-		884BDAEE2AB14B8200A4828B /* UIDevice+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 884BDAED2AB14B8200A4828B /* UIDevice+Extension.swift */; };
+		884BDAEE2AB14B8200A4828B /* LoadifyViewport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 884BDAED2AB14B8200A4828B /* LoadifyViewport.swift */; };
 		884BDAF02AB14C1500A4828B /* ReachablityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 884BDAEF2AB14C1500A4828B /* ReachablityManager.swift */; };
 		884BDAF22AB14C3700A4828B /* NetworkAlert.swift in Sources */ = {isa = PBXBuildFile; fileRef = 884BDAF12AB14C3700A4828B /* NetworkAlert.swift */; };
 		884BDAF42AB14C6D00A4828B /* ImageLoaderService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 884BDAF32AB14C6D00A4828B /* ImageLoaderService.swift */; };
@@ -137,7 +137,7 @@
 		884BDAE42AB14AF200A4828B /* InfoView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = InfoView.swift; sourceTree = "<group>"; };
 		884BDAE92AB14B2100A4828B /* CardView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CardView.swift; sourceTree = "<group>"; };
 		884BDAEA2AB14B2100A4828B /* CustomButtonStyle.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CustomButtonStyle.swift; sourceTree = "<group>"; };
-		884BDAED2AB14B8200A4828B /* UIDevice+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIDevice+Extension.swift"; sourceTree = "<group>"; };
+		884BDAED2AB14B8200A4828B /* LoadifyViewport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LoadifyViewport.swift"; sourceTree = "<group>"; };
 		884BDAEF2AB14C1500A4828B /* ReachablityManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ReachablityManager.swift; sourceTree = "<group>"; };
 		884BDAF12AB14C3700A4828B /* NetworkAlert.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NetworkAlert.swift; sourceTree = "<group>"; };
 		884BDAF32AB14C6D00A4828B /* ImageLoaderService.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ImageLoaderService.swift; sourceTree = "<group>"; };
@@ -239,7 +239,6 @@
 				88498D4B29A285BE007303B0 /* Logger+Extension.swift */,
 				884BDB152AB14E0000A4828B /* View+Extension.swift */,
 				884BDB192AB14EB400A4828B /* Task+Extension.swift */,
-				884BDAED2AB14B8200A4828B /* UIDevice+Extension.swift */,
 				88007D4F2AC3B146007A5004 /* URLSession+Extension.swift */,
 				88FF814A2B11CF4B008E6CB1 /* Sequence+Extension.swift */,
 			);
@@ -268,6 +267,7 @@
 				887C07B92E7B3555002A200A /* PlatformBadgeView.swift */,
 				884BDAF52AB14C7500A4828B /* ImageView.swift */,
 				88F609522B101BA1001EC3C4 /* LoadifyNavigationBar.swift */,
+				884BDAED2AB14B8200A4828B /* LoadifyViewport.swift */,
 				884BDAF12AB14C3700A4828B /* NetworkAlert.swift */,
 				88F609542B101D88001EC3C4 /* MadeWithSwiftLabel.swift */,
 				88F6095A2B102019001EC3C4 /* DownloadBadge.swift */,
@@ -680,7 +680,7 @@
 				882A8BAA282973620094BA6E /* VideoQuality.swift in Sources */,
 				883233872855F34000BF38B5 /* Double+Extension.swift in Sources */,
 				884BDB1A2AB14EB400A4828B /* Task+Extension.swift in Sources */,
-				884BDAEE2AB14B8200A4828B /* UIDevice+Extension.swift in Sources */,
+				884BDAEE2AB14B8200A4828B /* LoadifyViewport.swift in Sources */,
 				88B1CFAA2826BCA5007B19B4 /* DownloaderViewModel.swift in Sources */,
 				884BDB162AB14E0000A4828B /* View+Extension.swift in Sources */,
 				889714F82932618200D8B1B7 /* DownloadStatus.swift in Sources */,

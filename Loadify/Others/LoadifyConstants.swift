@@ -7,28 +7,15 @@
 
 import SwiftUI
 
-typealias Device = Loadify.Device
 typealias LoadifyTexts = Loadify.Texts
 typealias LoadifyColors = LoadifyKit.ColorKit
 typealias LoadifyAssets = LoadifyKit.AssetKit
 
 struct Loadify {
-    
-    
-    static let maxWidth: CGFloat = switch UIDevice.current.userInterfaceIdiom {
-    case .phone:
-            .infinity
-    case .pad:
-        500
-    default:
-        600
-    }
-    
-    struct Device {
-        static let iPad = UIDevice.current.userInterfaceIdiom == .pad
-        static let isLandscape: Bool = UIDevice.current.orientation.isLandscape
-    }
-    
+
+    static let controlMaxWidth: CGFloat = 500
+    static let controlHeight: CGFloat = 56
+
     struct Texts {
         static let loading = "LOADING"
         static let downloadedTitle = "Downloaded Successfully"

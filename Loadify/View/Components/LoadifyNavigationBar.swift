@@ -10,33 +10,36 @@ import SwiftUI
 struct LoadifyNavigationBar: ToolbarContent {
     
     @Environment(\.dismiss) var dismiss
-    
-    let screenHeight: CGFloat
-    let shouldDisableBackButton: Bool
-    
-    init(_ screenHeight: CGFloat, isBackButtonDisabled: Bool) {
-        self.screenHeight = screenHeight
-        self.shouldDisableBackButton = isBackButtonDisabled
-    }
+
+    var showsWordmark = true
     
     var body: some ToolbarContent {
-        ToolbarItem(placement: .navigationBarLeading) {
-            Button {
+        ToolbarItem(placement: .cancellationAction) {
+            Button("Back", systemImage: "chevron.backward") {
                 dismiss()
-            } label: {
-                Image(systemName: "chevron.backward")
-                    .font(Font.body.weight(.bold))
-                    .foregroundColor(LoadifyColors.blueAccent)
             }
-            .disabled(shouldDisableBackButton)
+            .labelStyle(.iconOnly)
+            .font(.body.weight(.bold))
+            .tint(LoadifyColors.blueAccent)
         }
         
-        ToolbarItem(placement: .principal) {
-            LoadifyAssets.loadifyHorizontal
-                .resizable()
-                .scaledToFit()
-                .frame(height: screenHeight * 0.050)
+        if showsWordmark {
+            ToolbarItem(placement: .principal) {
+                LoadifyWordmark()
+            }
         }
+    }
+}
+
+struct LoadifyWordmark: View {
+    static let height: CGFloat = 38
+
+    var body: some View {
+        LoadifyAssets.loadifyHorizontal
+            .resizable()
+            .scaledToFit()
+            .frame(height: Self.height)
+            .accessibilityHidden(true)
     }
 }
 
@@ -45,7 +48,7 @@ struct LoadifyNavigationBar: ToolbarContent {
         Color.blue
             .frame(width: 100, height: 100)
             .toolbar {
-                LoadifyNavigationBar(750, isBackButtonDisabled: false)
+                LoadifyNavigationBar()
             }
     }
     .preferredColorScheme(.dark)

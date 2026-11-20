@@ -35,7 +35,7 @@ struct CustomButtonStyle: ButtonStyle {
         
         let button = label
             .foregroundColor(foregroundColor)
-            .frame(maxWidth: Loadify.maxWidth, maxHeight: 56)
+            .frame(maxWidth: Loadify.controlMaxWidth, maxHeight: Loadify.controlHeight)
             .background(downloadFailed ? LoadifyColors.errorRed : Color.clear)
             .background(
                 progress.map { ProgressBar(progress: $0.wrappedValue) }

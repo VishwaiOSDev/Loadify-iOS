@@ -22,27 +22,26 @@ struct NetworkAlert: ViewModifier {
     }
     
     func body(content: Content) -> some View {
-        VStack {
-            content
-            
-            if isAlertShown {
-                toastView.background(backgroundColor)
+        content
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                if isAlertShown {
+                    toastView.background(backgroundColor)
+                }
             }
-        }
         .onReceive(Just(isReachable)) { toggleAlert(when: $0) }
-        .animation(.linear, value: 0.2)
     }
     
     private var toastView: some View {
-        VStack {
+        GeometryReader { geometry in
+            let fold = geometry.foldInsets
             Text(message)
                 .foregroundColor(.white)
                 .font(.inter(.regular(size: 14)))
-                .if(UIDevice.current.hasNotch) {
-                    $0.padding(.bottom)
-                }
+                .padding(.horizontal)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .padding(.leading, fold.leading)
+                .padding(.trailing, fold.trailing)
         }
-        .frame(maxWidth: .infinity, alignment: .top)
         .frame(height: 50)
     }
     

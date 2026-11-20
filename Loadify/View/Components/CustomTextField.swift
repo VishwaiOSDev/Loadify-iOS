@@ -46,6 +46,7 @@ struct CustomTextField: View {
                             .padding(.horizontal, 10)
                             .foregroundStyle(.white.opacity(0.8))
                     })
+                    .accessibilityLabel("Paste video URL")
                 } else {
                     Button(action: didTapClearIcon, label: {
                         Image(systemName: "xmark.circle.fill")
@@ -53,9 +54,10 @@ struct CustomTextField: View {
                             .padding(.horizontal, 10)
                             .foregroundStyle(.white)
                     })
+                    .accessibilityLabel("Clear video URL")
                 }
             }
-            .frame(maxWidth: Loadify.maxWidth, maxHeight: 56)
+            .frame(maxWidth: Loadify.controlMaxWidth, maxHeight: Loadify.controlHeight)
             .background(LoadifyColors.textfieldBackground)
             .cornerRadius(10)
         }
@@ -63,6 +65,7 @@ struct CustomTextField: View {
     
     private var textFieldView: some View {
         TextField("", text: $text)
+            .accessibilityLabel(placeHolder)
             .foregroundColor(.white)
             .font(.inter(.regular(size: 16)))
             .autocapitalization(.none)
